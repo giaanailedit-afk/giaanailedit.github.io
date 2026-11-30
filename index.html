@@ -109,6 +109,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--pink); outline-
 .card { background: var(--white); color: var(--ink); padding: 22px 18px; display: flex; flex-direction: column; gap: 12px; }
 .card.pinkcard { background: var(--pink); color: var(--night); }
 .card[hidden] { display: none; }
+.list li[hidden] { display: none; }
 .card.darkcard { background: var(--night-2); color: var(--white); border: 1px solid rgba(255, 203, 228, .25); }
 h2 { font-family: var(--head); font-weight: 400; font-size: 30px; line-height: 1; letter-spacing: 1px; margin: 0; text-wrap: balance; }
 .darkcard h2 { color: var(--pink); }
@@ -334,6 +335,8 @@ footer .copy { font-family: var(--body); font-size: 12px; letter-spacing: 0; col
     </div>
   </div>
 
+
+
   <section class="card pinkcard" id="dropCard" aria-labelledby="drop-h" hidden>
     <figure class="pola"><img src="img/home-garland.webp" width="350" height="400" loading="lazy" alt="Gianna's doorway decorated with garland, lights and gold stars"><figcaption>home &#9825;</figcaption></figure>
     <h2 id="drop-h">NEW MONTH DROPS &#9825;</h2>
@@ -493,14 +496,15 @@ footer .copy { font-family: var(--body); font-size: 12px; letter-spacing: 0; col
   </section>
 
 
-  <section class="card" aria-labelledby="faq-h">
+
+  <section class="card" id="faqCard" aria-labelledby="faq-h">
     <h2 id="faq-h">QUESTIONS? TAP ONE &#9825;</h2>
     <div class="acc">
       <details>
         <summary>HOW DO I BOOK?</summary>
         <div class="ans"><p>Tap <a class="js-book" href="https://backbarhq.com/book/giaanailedit">Book Now</a>, pick your service + art tier, and choose a set start time:</p>
           <ul class="list"><li><span><b>Weekdays:</b> 9am, 1:15pm or 4:15pm</span></li><li><span><b>Sat + Sun:</b> 8am, 12:15pm or 3:15pm</span></li></ul>
-          <ul class="list"><li><span><b>Tier 3 + 4 art or a removal?</b> These book at the first or last spot of the day so we have time.</span></li><li><span><b>Need a different time?</b> <a href="https://instagram.com/giaa.nailedit">DM me</a> and I'll let you know if it's open.</span></li></ul>
+          <ul class="list"><li><span><b>Tier 3 + 4 art or a removal?</b> These book at the first or last spot of the day so we have time.</span></li><li data-until="2026-12-01"><span><b>Need a different time?</b> <a href="https://instagram.com/giaa.nailedit">DM me</a> and I'll let you know if it's open.</span></li><li data-from="2026-12-01" hidden><span><b>I only work during my set times.</b> Anything outside them is after hours: a $30 after-hours fee, booked directly with me. <a href="https://ig.me/m/giaa.nailedit">DM me on Instagram</a>.</span></li></ul>
           <p>A $30 retainer holds your spot and goes toward your service. You'll save a card, agree to my policies + sign a quick waiver when you book.</p></div>
       </details>
       <details>
@@ -932,6 +936,21 @@ footer .copy { font-family: var(--body); font-size: 12px; letter-spacing: 0; col
       el('rect', { x: -2.1, y: 0, width: 4.2, height: 4, rx: .8, class: 'cap' }, b);
       el('ellipse', { cx: 0, cy: 8.6, rx: 3.2, ry: 5, class: 'glass' }, b);
     }
+  })();
+
+  /* Date-gated blocks: data-from shows on/after that NY date, data-until hides on/after it */
+  (function () {
+    var now = Date.now();
+    function nyMidnight(d) { var p = d.split('-'); return Date.UTC(+p[0], +p[1] - 1, +p[2], 5, 0, 0); }
+    document.querySelectorAll('[data-from]').forEach(function (el) { if (now >= nyMidnight(el.getAttribute('data-from'))) el.hidden = false; });
+    document.querySelectorAll('[data-until]').forEach(function (el) { if (now >= nyMidnight(el.getAttribute('data-until'))) el.hidden = true; });
+  })();
+
+  /* From Dec 1 (NY): Questions section moves up, right under the buttons */
+  (function () {
+    if (Date.now() < Date.UTC(2026, 11, 1, 5, 0, 0)) return;
+    var faq = document.getElementById('faqCard'), btns = document.querySelector('.btns');
+    if (faq && btns) btns.parentNode.insertBefore(faq, btns.nextSibling);
   })();
 })();
 </script>
