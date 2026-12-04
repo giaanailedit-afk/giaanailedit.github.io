@@ -437,7 +437,7 @@ footer .copy { font-family: var(--body); font-size: 12px; letter-spacing: 0; col
       <li><b>TIER 1</b><span class="amt">+$15</span><span>One simple element per nail</span></li>
       <li><b>TIER 2</b><span class="amt">+$25</span><span>French, simple marble, simple art on 3+ nails</span></li>
       <li><b>TIER 3</b><span class="amt">+$40</span><span>Detailed art, usually 6&ndash;9 nails</span></li>
-      <li><b>TIER 4</b><span class="amt">$75+</span><span>Full Custom</span></li>
+      <li><b>TIER 4</b><span class="amt">$75+</span><span>Doing THE MOST &#128553;&#127912; 9&ndash;10 detailed nails or very time-intensive art (hand-painted flowers on all ten, a different design on every finger). Starting price: the more extreme the art, the more it goes up. Send your inspo for your total &#9825;</span></li>
     </ul>
         </div>
       </details>
@@ -752,7 +752,7 @@ footer .copy { font-family: var(--body); font-size: 12px; letter-spacing: 0; col
   if (today >= new Date(2026, 11, 1)) document.getElementById("cashTag").textContent = "NOW AVAILABLE";
 
   // ---------- tier finder ----------
-  var price = { 1: "+$15", 2: "+$25", 3: "+$40", 4: "$75+ Full Custom" };
+  var price = { 1: "+$15", 2: "+$25", 3: "+$40", 4: "$75+ (starting price)" };
   var style = "one", count = 1;
   // One example photo per tier, shown under the estimate. Add tiers here as photos come in.
   var EXAMPLES = {
@@ -768,7 +768,7 @@ footer .copy { font-family: var(--body); font-size: 12px; letter-spacing: 0; col
                          : [2, "Decals or simple art on more than 2 nails is Tier 2."];
     }
     if (style === "french") return [2, "French, simple marble and layered aura are Tier 2, even on all ten."];
-    if (count === 4) return [4, "Detailed art on every nail is Full Custom, priced case by case."];
+    if (count === 4) return [4, "Detailed art on every nail is Tier 4. $75 is the starting price, and it goes up the more extreme the art. Send your inspo for your total."];
     return [3, "Hand-painting and detailed art start at Tier 3."];
   }
   function render() {
