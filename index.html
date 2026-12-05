@@ -171,8 +171,9 @@ h2 { font-family: var(--head); font-weight: 400; font-size: 30px; line-height: 1
 .result-text { font-size: 14px; }
 .fine { font-size: 13px; opacity: .7; }
 .tiers { list-style: none; margin: 0; padding: 0; display: grid; gap: 7px; }
-.tiers li { display: grid; grid-template-columns: 64px 54px 1fr; gap: 8px; font-size: 14px; align-items: baseline; }
+.tiers li { display: grid; grid-template-columns: 64px 72px 1fr; gap: 8px; font-size: 14px; align-items: baseline; }
 .tiers b { font-family: var(--head); font-weight: 400; font-size: 17px; letter-spacing: 1px; }
+.tiers .tn { font-family: var(--body); font-weight: 800; font-size: 14px; letter-spacing: 0; }
 .tiers .amt { font-weight: 800; font-variant-numeric: tabular-nums; }
 .gallery { display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 6px; margin: 0 -18px; padding-left: 18px; padding-right: 18px; }
 .gallery figure { flex: 0 0 72%; margin: 0; scroll-snap-align: start; position: relative; }
@@ -433,11 +434,12 @@ footer .copy { font-family: var(--body); font-size: 12px; letter-spacing: 0; col
       <details>
         <summary>ART TIERS</summary>
         <div class="ans">
+    <p class="sub">Almost everything I do is hand-painted, so your tier is based on how much time and detail your design takes, not just how many nails have art. Add your inspo to your booking form and I'll confirm your tier and price before your appointment &#9825;</p>
     <ul class="tiers" aria-label="All tiers">
-      <li><b>TIER 1</b><span class="amt">+$15</span><span>One simple element per nail</span></li>
-      <li><b>TIER 2</b><span class="amt">+$25</span><span>French, simple marble, simple art on 3+ nails</span></li>
-      <li><b>TIER 3</b><span class="amt">+$40</span><span>Detailed art, usually 6&ndash;9 nails</span></li>
-      <li><b>TIER 4</b><span class="amt">$75+</span><span>Doing THE MOST &#128553;&#127912; 9&ndash;10 detailed nails or very time-intensive art (hand-painted flowers on all ten, a different design on every finger). Starting price: the more extreme the art, the more it goes up. Send your inspo for your total &#9825;</span></li>
+      <li><b>TIER 1</b><span class="amt">+$15</span><span><b class="tn">Basic</b> &mdash; quick, simple art: chrome, cat-eye, glitter, a soft aura, a few dots or lines.</span></li>
+      <li><b>TIER 2</b><span class="amt">+$25</span><span><b class="tn">French + Simple Art</b> &mdash; French and simple art that's quick to paint: swirls, marble, animal print, a few simple accents.</span></li>
+      <li><b>TIER 3</b><span class="amt">+$40</span><span><b class="tn">Detailed</b> &mdash; more time and detail: detailed hand-painting, a few techniques mixed, charms, simple 3D.</span></li>
+      <li><b>TIER 4</b><span class="amt">from $75</span><span><b class="tn">Full Custom</b> &mdash; fully custom art on all 10 nails. Price starts at $75 and goes up with the detail and time your design needs.</span></li>
     </ul>
         </div>
       </details>
@@ -469,7 +471,7 @@ footer .copy { font-family: var(--body); font-size: 12px; letter-spacing: 0; col
       </div>
     </div>
     <img class="result-pic" id="tierPic" alt="" hidden>
-    <p class="fine">This is an estimate. Attach your inspo when you book and I'll confirm your tier, so there are no surprises.</p>
+    <p class="fine">This is just an estimate. Your tier is based on the time and detail your design takes, so add your inspo when you book and I'll confirm your tier and price, so there are no surprises.</p>
         </div>
       </details>
       <details>
@@ -752,7 +754,7 @@ footer .copy { font-family: var(--body); font-size: 12px; letter-spacing: 0; col
   if (today >= new Date(2026, 11, 1)) document.getElementById("cashTag").textContent = "NOW AVAILABLE";
 
   // ---------- tier finder ----------
-  var price = { 1: "+$15", 2: "+$25", 3: "+$40", 4: "$75+ (starting price)" };
+  var price = { 1: "+$15", 2: "+$25", 3: "+$40", 4: "from $75" };
   var style = "one", count = 1;
   // One example photo per tier, shown under the estimate. Add tiers here as photos come in.
   var EXAMPLES = {
@@ -764,8 +766,8 @@ footer .copy { font-family: var(--body); font-size: 12px; letter-spacing: 0; col
   function estimate() {
     if (style === "one") return [1, "One simple element per nail is Tier 1, even on all ten."];
     if (style === "simple") {
-      return count === 1 ? [1, "Decals or simple art on 1–2 nails is Tier 1."]
-                         : [2, "Decals or simple art on more than 2 nails is Tier 2."];
+      return count === 1 ? [1, "Quick, simple art on just a couple of nails is usually Tier 1."]
+                         : [2, "Simple art on more of your nails is usually Tier 2."];
     }
     if (style === "french") return [2, "French, simple marble and layered aura are Tier 2, even on all ten."];
     if (count === 4) return [4, "Detailed art on every nail is Tier 4. $75 is the starting price, and it goes up the more extreme the art. Send your inspo for your total."];
