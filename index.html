@@ -103,6 +103,8 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--pink); outline-
 }
 .pill-solid { background: var(--white); color: var(--night); }
 .pill-line { background: transparent; color: var(--white); }
+.pill-text { gap: 10px; }
+.pill-text .tel { font-family: var(--body); font-weight: 600; font-size: 15px; letter-spacing: .5px; opacity: .85; }
 .pill-dark { background: var(--ink); color: var(--white); border-color: var(--ink); min-height: 44px; font-size: 16px; }
 
 /* cards */
@@ -280,6 +282,69 @@ body.winter #dropCard .pola img { display: block; width: 100%; height: auto; asp
 body.winter #dropCard .pola figcaption { position: absolute; left: 0; right: 0; bottom: 3px; text-align: center; font-family: var(--script); font-size: 13px; white-space: nowrap; color: #27363F; line-height: 1; }
 body.winter #dropCard h2 { padding-right: 100px; }
 
+/* ---------- New Year's Eve (body.winter.nye, Dec 26–31): black + champagne gold, gold bulbs, gold confetti ---------- */
+body.nye {
+  --night: #0f0d10; --night-2: #1c1810; --pink: #f3e2b8; --wine: #5b0a24;
+  background:
+    radial-gradient(circle at 15% 8%, rgba(232, 196, 120, .22), transparent 32%),
+    radial-gradient(circle at 88% 40%, rgba(232, 196, 120, .12), transparent 28%),
+    linear-gradient(180deg, #1d1912 0%, #0f0d10 55%, #08070a 100%);
+  background-attachment: fixed;
+}
+body.nye .band { background: linear-gradient(90deg, #c9a35a, #f3e2b8 50%, #c9a35a); color: #0f0d10; }
+body.nye .top .mini, body.nye footer .addr { color: #e8c478; }
+body.nye .hero-wrap::before { background: radial-gradient(ellipse at 50% 120%, rgba(243, 226, 184, .45), transparent 60%); }
+body.nye .lights .wire { stroke: #3a3122; }
+body.nye .lights .cap { fill: #8a7444; }
+body.nye .hol { background: #16130f; border-color: #c9a35a; }
+body.nye .hol .bf-tag { background: #c9a35a; color: #0f0d10; }
+body.nye .hol .bf-clock div { background: #0f0d10; border-color: rgba(232, 196, 120, .4); }
+body.nye .hol .bf-clock b { color: #f3e2b8; }
+body.nye .hol .bf-clock span { color: #c9a35a; }
+body.nye .hol .hol-left { color: #e8c478; }
+body.nye .list li::before, body.nye .rev .stars, body.nye .heart { color: #b8893a; }
+body.nye .card:not(.darkcard) .acc summary::after, body.nye .formula, body.nye .drop-num { background: #0f0d10; color: #f3e2b8; }
+body.nye .cash { background: #120c10; border-color: #c9a35a; }
+body.nye .cash h2 { color: #c9a35a; }
+body.nye .cash-tag { background: #c9a35a; color: #0f0d10; }
+
+/* ---------- Valentine's (body.valentine, Feb 1–14): burgundy + light pink, a string of hearts on the logo ---------- */
+body.valentine {
+  --night: #3a0919; --night-2: #4d0e24; --pink: #f9d3e2; --wine: #7a1230;
+  background:
+    radial-gradient(circle at 14% 6%, rgba(249, 175, 205, .26), transparent 32%),
+    radial-gradient(circle at 90% 42%, rgba(249, 175, 205, .14), transparent 28%),
+    linear-gradient(180deg, #5a1027 0%, #3a0919 55%, #26040f 100%);
+  background-attachment: fixed;
+}
+body.valentine .lights { display: block; position: absolute; left: 0; top: -4px; width: 100%; height: auto; z-index: 3; pointer-events: none; overflow: visible; }
+body.valentine .lights .wire { stroke: #f4b6cc; stroke-width: 1.2; }
+body.valentine .lights .heart-g { animation: glow var(--d, 2.6s) ease-in-out var(--dl, 0s) infinite; }
+body.valentine .hero-wrap::before { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: radial-gradient(ellipse at 50% 115%, rgba(249, 211, 226, .5), transparent 60%); }
+body.valentine #snow { display: block; }
+body.valentine .band { background: #f9d3e2; color: #7a1230; }
+body.valentine .top .mini, body.valentine footer .addr { color: #f9b4cf; }
+body.valentine .list li::before, body.valentine .rev .stars, body.valentine .heart { color: #b0143f; }
+body.valentine .darkcard .list li::before { color: #f9d3e2; }
+body.valentine .card:not(.darkcard) .acc summary::after { background: #7a1230; color: #fff; }
+body.valentine .formula { background: #7a1230; color: #f9d3e2; }
+body.valentine .drop-num { background: #7a1230; color: #f9d3e2; }
+body.valentine .card.darkcard { border-color: rgba(249, 211, 226, .3); }
+body.valentine .hol { background: #4d0e24; border-color: #f9d3e2; }
+body.valentine .hol .bf-tag { background: #f9d3e2; color: #7a1230; }
+body.valentine .hol .bf-clock div { background: #3a0919; border-color: rgba(249, 211, 226, .4); }
+body.valentine .hol .bf-clock span { color: #f4b6cc; }
+body.valentine .hol .hol-left { color: #f9d3e2; }
+body.valentine .cash { background: linear-gradient(160deg, #8a1a3a 0%, #7a1230 45%, #4d0e24 100%); border-color: #f4b6cc; }
+body.valentine .cash h2 { color: #f9d3e2; }
+body.valentine .cash p { color: #f6dde6; }
+body.valentine .cash .price, body.valentine .cash-lead { color: #f9d3e2 !important; }
+body.valentine .cash-tag { background: #f9d3e2; color: #7a1230; }
+body.valentine .cash-acc summary { color: #f9d3e2; }
+body.valentine .cash-acc summary::after { background: #f4b6cc; color: #4d0e24; }
+body.valentine .cash-acc .list li, body.valentine .cash-acc .ans p { color: #f6dde6; }
+body.valentine .cash-acc .list li::before { color: #f4b6cc; }
+
 /* december snowfall (turns on Dec 1, off Jan 1) */
 #snow { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 5; display: none; }
 body.winter #snow { display: block; }
@@ -335,6 +400,7 @@ footer .copy { font-family: var(--body); font-size: 12px; letter-spacing: 0; col
       <a class="pill pill-line" href="https://ig.me/m/giaa.nailedit">DM ON INSTAGRAM</a>
       <a class="pill pill-line" href="https://www.tiktok.com/@giaa.nailedit">TIKTOK</a>
     </div>
+    <a class="pill pill-line pill-text" href="sms:+16464849601" aria-label="Text Gia at 646-484-9601">TEXT GIA <span class="tel">&#9825; 646-484-9601</span></a>
   </div>
 
 
@@ -638,6 +704,21 @@ footer .copy { font-family: var(--body); font-size: 12px; letter-spacing: 0; col
 
 <script>
 (function () {
+  // ---------- seasonal looks: winter (Dec), New Year's Eve (Dec 26-31), Valentine's (Feb 1-14). Preview any look with ?look=winter|nye|valentine ----------
+  (function () {
+    var d = new Date(), m = d.getMonth(), day = d.getDate();
+    var look = (location.search.match(/[?&]look=(winter|nye|valentine)/) || [])[1];
+    if (!look) look = m === 11 ? (day >= 26 ? "nye" : "winter") : (m === 1 && day <= 14 ? "valentine" : "");
+    window.__look = look;
+    if (look === "winter" || look === "nye") document.body.classList.add("winter");
+    if (look === "nye") document.body.classList.add("nye");
+    if (look === "valentine") document.body.classList.add("valentine");
+    var bands = { nye: ["NEW YEAR, NEW NAILS &#10022;", "RING IN THE NEW YEAR WITH A FRESH SET &#10022;", "NEW CLIENTS WELCOME &#10022;"],
+                  valentine: ["LOVE AT FIRST SET &#9825;", "VALENTINE'S NAILS &#9825;", "NEW CLIENTS WELCOME &#9825;"] };
+    var b = bands[look], tr = document.querySelector(".band-track");
+    if (b && tr) { var h = b.map(function (x) { return "<span>" + x + "</span>"; }).join(""); tr.innerHTML = h + h; }
+  })();
+
   // ---------- zebra print hero ----------
   function drawZebra() {
     var cv = document.getElementById("zebra");
@@ -800,35 +881,48 @@ footer .copy { font-family: var(--body); font-size: 12px; letter-spacing: 0; col
   render();
   // ---------- December holiday countdown: Christmas (Dec 1–24), Merry Christmas (Dec 25), New Year's Eve (Dec 26–31) ----------
   (function () {
-    var now0 = new Date();
-    if (now0.getMonth() !== 11) return;
-    var y = now0.getFullYear();
-    var XMAS = Date.UTC(y, 11, 25, 5, 0, 0);      // midnight Dec 25, New York (EST)
-    var XMAS_END = Date.UTC(y, 11, 26, 5, 0, 0);
-    var NY = Date.UTC(y + 1, 0, 1, 5, 0, 0);       // midnight Jan 1, New York
-    var card = document.getElementById("holCard"); card.hidden = false;
-    var h2 = document.getElementById("hol-h"), line = document.getElementById("holLine"), tag = document.getElementById("holTag");
+    var now0 = new Date(), look = window.__look;
+    var card = document.getElementById("holCard");
+    var h2 = document.getElementById("hol-h"), line = document.getElementById("holLine"), tag = document.getElementById("holTag"), left0 = document.getElementById("holLeft");
     function p2(n) { return (n < 10 ? "0" : "") + n; }
-    function tick() {
-      var t = Date.now(), target;
-      if (t < XMAS) { target = XMAS; h2.innerHTML = "COUNTDOWN TO CHRISTMAS &#9825;"; tag.innerHTML = "&#10052; DECEMBER"; line.innerHTML = "Want holiday nails? Grab your spot before the big day &#9825;"; }
-      else if (t < XMAS_END) { target = XMAS_END; h2.innerHTML = "MERRY CHRISTMAS &#9825;"; tag.innerHTML = "&#10052; DEC 25"; line.innerHTML = "Thank you for an amazing year. New Year's sets are next &#9825;"; }
-      else if (t < NY) { target = NY; h2.innerHTML = "COUNTDOWN TO NEW YEAR'S &#9825;"; tag.innerHTML = "&#10052; NYE"; line.innerHTML = "Ring in " + (y + 1) + " with a fresh set &#9825;"; }
-      else { card.hidden = true; return; }
-      var left = Math.max(0, Math.floor((target - t) / 1000));
+    function show(left) {
       document.getElementById("holD").textContent = Math.floor(left / 86400);
       document.getElementById("holH").textContent = p2(Math.floor(left % 86400 / 3600));
       document.getElementById("holM").textContent = p2(Math.floor(left % 3600 / 60));
       document.getElementById("holS").textContent = p2(left % 60);
+    }
+    if (look === "valentine") {
+      var vy = now0.getMonth() > 1 ? now0.getFullYear() + 1 : now0.getFullYear();
+      var VDAY = Date.UTC(vy, 1, 14, 5, 0, 0);       // midnight Feb 14, New York
+      card.hidden = false; left0.hidden = true;
+      h2.innerHTML = "COUNTDOWN TO VALENTINE'S &#9825;"; tag.innerHTML = "&#9825; FEBRUARY";
+      line.innerHTML = "Date night nails? Grab your spot before the 14th &#9825;";
+      var vt = function () { var l = Math.max(0, Math.floor((VDAY - Date.now()) / 1000)); if (l === 0) { h2.innerHTML = "HAPPY VALENTINE'S DAY &#9825;"; line.innerHTML = "Sending you so much love today &#9825;"; } show(l); };
+      vt(); setInterval(vt, 1000); return;
+    }
+    if (now0.getMonth() !== 11 && look !== "nye" && look !== "winter") return;
+    var y = now0.getMonth() === 11 ? now0.getFullYear() : now0.getFullYear() - 1;
+    var XMAS = Date.UTC(y, 11, 25, 5, 0, 0);      // midnight Dec 25, New York (EST)
+    var XMAS_END = Date.UTC(y, 11, 26, 5, 0, 0);
+    var NY = Date.UTC(y + 1, 0, 1, 5, 0, 0);       // midnight Jan 1, New York
+    card.hidden = false;
+    function tick() {
+      var t = Date.now(), target;
+      if (look === "nye" && t < XMAS_END) t = XMAS_END + 1000;   // preview
+
+      if (t < XMAS) { target = XMAS; h2.innerHTML = "COUNTDOWN TO CHRISTMAS &#9825;"; tag.innerHTML = "&#10052; DECEMBER"; line.innerHTML = "Want holiday nails? Grab your spot before the big day &#9825;"; }
+      else if (t < XMAS_END) { target = XMAS_END; h2.innerHTML = "MERRY CHRISTMAS &#9825;"; tag.innerHTML = "&#10052; DEC 25"; line.innerHTML = "Thank you for an amazing year. New Year's sets are next &#9825;"; }
+      else if (t < NY) { target = NY; h2.innerHTML = "COUNTDOWN TO " + (y + 1) + " &#10022;"; tag.innerHTML = "&#10022; NEW YEAR'S EVE"; line.innerHTML = "Ring in " + (y + 1) + " with a fresh set &#9825;"; left0.innerHTML = "NEW YEAR'S WEEK IS OPEN &#10022;"; }
+      else { card.hidden = true; return; }
+      show(Math.max(0, Math.floor((target - t) / 1000)));
     }
     tick(); setInterval(tick, 1000);
   })();
 
   // ---------- December snowfall: on every December (Dec 1–31), off the rest of the year ----------
   (function () {
-    var d = new Date();
-    if (d.getMonth() !== 11) return;
-    document.body.classList.add("winter");
+    var look = window.__look;
+    if (!look) return;
     var cv = document.getElementById("snow"), ctx = cv.getContext("2d");
     var dpr = Math.min(window.devicePixelRatio || 1, 2), W, H, flakes = [];
     function size() { W = cv.width = innerWidth * dpr; H = cv.height = innerHeight * dpr; }
@@ -867,22 +961,38 @@ footer .copy { font-family: var(--body); font-size: 12px; letter-spacing: 0; col
       return c;
     }
     var D = dpr;
+    // New Year's: gold confetti + sparkles. Valentine's: soft falling hearts.
+    function confetti(w, h, col) { var c = document.createElement("canvas"); c.width = w + 2; c.height = h + 2; var g = c.getContext("2d"); g.fillStyle = col; g.fillRect(1, 1, w, h); return c; }
+    function sparkle(px, col) { var c = document.createElement("canvas"); c.width = c.height = px + 4; var g = c.getContext("2d"), r = px / 2; g.translate(c.width / 2, c.height / 2); g.fillStyle = col; g.shadowColor = col; g.shadowBlur = 4;
+      g.beginPath(); for (var i = 0; i < 8; i++) { var a = i * Math.PI / 4, rr = i % 2 ? r * 0.28 : r; g.lineTo(Math.sin(a) * rr, -Math.cos(a) * rr); } g.closePath(); g.fill(); return c; }
+    function heart(px, col, blur) { var c = document.createElement("canvas"), pad = 3 + (blur || 0) * 3; c.width = c.height = px + pad * 2; var g = c.getContext("2d"); g.translate(pad, pad); if (blur) g.filter = "blur(" + blur + "px)"; g.fillStyle = col;
+      var s = px / 32; g.scale(s, s); g.beginPath(); g.moveTo(16, 29); g.bezierCurveTo(-6, 15, 3, -2, 16, 8); g.bezierCurveTo(29, -2, 38, 15, 16, 29); g.fill(); return c; }
     var sprites = {
       far: [dot(3 * D, 0), dot(4 * D, 0)],
       mid: [crystal(14 * D, 0, 0), crystal(16 * D, 1, 0), crystal(12 * D, 2, 0), dot(6 * D, 0.5)],
       near: [crystal(30 * D, 1, 1.2 * D), crystal(26 * D, 0, 1.2 * D), crystal(34 * D, 2, 1.5 * D)]
     };
+    if (look === "nye") {
+      var gold = ["#e8c478", "#f3e2b8", "#c9a35a", "#fff4d6", "#b8893a"], cf = [], sp = [];
+      for (var gi = 0; gi < gold.length; gi++) { cf.push(confetti(5 * D, 9 * D, gold[gi])); cf.push(confetti(4 * D, 4 * D, gold[gi])); sp.push(sparkle(12 * D, gold[gi])); }
+      sprites = { far: [dot(3 * D, 0)], mid: cf, near: sp };
+    } else if (look === "valentine") {
+      sprites = { far: [heart(7 * D, "#f9d3e2"), heart(6 * D, "#f4b6cc")],
+        mid: ["#f9d3e2", "#f4b6cc", "#e8799e", "#ffffff", "#c2185b"].map(function (c) { return heart(14 * D, c); }),
+        near: [heart(28 * D, "#f4b6cc", 1.2 * D), heart(24 * D, "#e8799e", 1.2 * D)] };
+    }
     function add(n, layer, sMin, sMax, oMin, oMax) {
       for (var i = 0; i < n; i++) {
         var list = sprites[layer];
         flakes.push({ img: list[Math.floor(Math.random() * list.length)], x: Math.random(), y: Math.random(), s: sMin + Math.random() * (sMax - sMin),
-          w: Math.random() * 6.28, ws: 0.004 + Math.random() * 0.01, rot: Math.random() * 6.28, rs: (Math.random() - 0.5) * 0.02, o: oMin + Math.random() * (oMax - oMin) });
+          w: Math.random() * 6.28, ws: 0.004 + Math.random() * 0.01, rot: look === "valentine" ? (Math.random() - 0.5) * 0.6 : Math.random() * 6.28, rs: (Math.random() - 0.5) * (look === "valentine" ? 0.004 : 0.02), o: oMin + Math.random() * (oMax - oMin) });
       }
     }
     var k = Math.min(1.6, innerWidth / 390);
-    add(Math.round(60 * k), "far", 0.22, 0.4, 0.4, 0.75);
-    add(Math.round(26 * k), "mid", 0.45, 0.75, 0.75, 1);
-    add(Math.round(5 * k), "near", 0.9, 1.3, 0.45, 0.7);
+    var m = look === "valentine" ? 0.45 : 1;
+    add(Math.round(60 * k * m), "far", 0.22, 0.4, 0.4, 0.75);
+    add(Math.round(26 * k * m), "mid", 0.45, 0.75, 0.75, 1);
+    add(Math.round(5 * k * (look === "valentine" ? 0.6 : 1)), "near", 0.9, 1.3, 0.45, 0.7);
     var still = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
     function draw(t) {
       ctx.clearRect(0, 0, W, H);
@@ -901,13 +1011,23 @@ footer .copy { font-family: var(--body); font-size: 12px; letter-spacing: 0; col
   /* December twinkle lights draped across the logo */
   (function () {
     var svg = document.getElementById('lights');
-    if (!svg || !document.body.classList.contains('winter')) return;
+    var look = window.__look;
+    if (!svg || !look) return;
     var NS = 'http://www.w3.org/2000/svg', W = 400, H = 70;
     svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
     function el(n, a, p) { var e = document.createElementNS(NS, n); for (var k in a) e.setAttribute(k, a[k]); (p || svg).appendChild(e); return e; }
     var defs = el('defs', {});
     // classic Christmas colors: [bulb on, bulb off, flash, glow]
-    var C = [
+    var C = look === 'nye' ? [
+      ['#f3d48a', '#6e5a35', '#fff4d6', '#e8b94a'],
+      ['#fff4d6', '#6d6450', '#ffffff', '#f3e2b8'],
+      ['#e8c478', '#6b5530', '#fff0c4', '#d9a540']
+    ] : look === 'valentine' ? [
+      ['#f9d3e2', '#7a4a5a', '#ffffff', '#f7a8c8'],
+      ['#e8799e', '#6a2f42', '#ffc2d6', '#e0507f'],
+      ['#c2185b', '#4d1028', '#ff6f9d', '#d81b60'],
+      ['#ffffff', '#7a6068', '#ffffff', '#f9d3e2']
+    ] : [
       ['#e8333f', '#6b2a2e', '#ff8a8f', '#e3242b'],
       ['#2fbf5b', '#2c4a35', '#9df0b4', '#1fa64a'],
       ['#ffc93c', '#7a6438', '#fff0b0', '#ffb300'],
@@ -941,8 +1061,14 @@ footer .copy { font-family: var(--body); font-size: 12px; letter-spacing: 0; col
       b.style.setProperty('--on', c[0]); b.style.setProperty('--off', c[1]); b.style.setProperty('--hi', c[2]);
       el('circle', { cx: 0, cy: 9, r: 14, class: 'glow', fill: 'url(#glow' + (j % C.length) + ')' }, b);
       el('circle', { cx: 0, cy: 9, r: 8, class: 'halo' }, b);
-      el('rect', { x: -2.1, y: 0, width: 4.2, height: 4, rx: .8, class: 'cap' }, b);
-      el('ellipse', { cx: 0, cy: 8.6, rx: 3.2, ry: 5, class: 'glass' }, b);
+      if (look === 'valentine') {
+        // a little heart hanging from the string
+        el('line', { x1: 0, y1: 0, x2: 0, y2: 3, stroke: '#f4b6cc', 'stroke-width': .8 }, b);
+        el('path', { d: 'M0 16 C -9 9.5 -7.5 1.5 0 5.4 C 7.5 1.5 9 9.5 0 16 Z', class: 'glass' }, b);
+      } else {
+        el('rect', { x: -2.1, y: 0, width: 4.2, height: 4, rx: .8, class: 'cap' }, b);
+        el('ellipse', { cx: 0, cy: 8.6, rx: 3.2, ry: 5, class: 'glass' }, b);
+      }
     }
   })();
 
